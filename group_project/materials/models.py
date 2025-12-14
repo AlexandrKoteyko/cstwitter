@@ -1,3 +1,10 @@
 from django.db import models
 
-# Create your models here.
+class Material(models.Model):
+    title = models.CharField(max_length=200)
+    file = models.FileField(upload_to='materials/', blank=True, null=True)
+    link = models.URLField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
