@@ -1,4 +1,5 @@
 from django.shortcuts import render
 
-def surveys(request):
-    return render(request, 'surveys/surveys.html')
+def surveys_view(request):
+    #хтмл
+    return render(request, "surveys/surveys.html")

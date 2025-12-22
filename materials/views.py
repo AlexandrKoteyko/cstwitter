@@ -1,4 +1,5 @@
 from django.shortcuts import render
 
-def materials(request):
-    return render(request, 'materials/materials.html')
+def portfolio_view(request):
+    #мне кажется вьюшкки дольжны быть больше
+    return render(request, "portfolio/portfolio.html")

@@ -1,4 +1,5 @@
 from django.shortcuts import render
 
-def gallery(request):
-    return render(request, 'gallery/gallery.html')
+def gallery_view(request):
+    #хтмл...
+    return render(request, "gallery/gallery.html")

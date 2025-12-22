@@ -1,4 +1,5 @@
 from django.shortcuts import render
 
-def announcements(request):
-    return render(request, 'announcements/announcements.html')  
+def announcements_view(request):
+    #хтмл
+    return render(request, "announcements/announcements.html")

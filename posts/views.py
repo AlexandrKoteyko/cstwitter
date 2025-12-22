@@ -16,3 +16,6 @@ def create_post(request):
         # Логика создания поста
         pass
     return render(request, 'posts/create.html')
+
+
+#ну это нельзя трогать
