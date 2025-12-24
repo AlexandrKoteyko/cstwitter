@@ -1,9 +1,44 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm, UserChangeForm
+from .models import User
 
-class LoginForm(forms.Form):
-    #логин
-    username = forms.CharField(label="Логін")
+class CustomUserCreationForm(UserCreationForm):
+    bio = forms.CharField(
+        widget=forms.Textarea(attrs={'rows': 3}), 
+        required=False, 
+        label='Біографія'
+    )
+    class Meta():
+        model = User
+        fields = ('username', 'email', 'bio', 'avatar', 'steam_profile')
+        labels = {
+            'username': 'Ім\'я користувача',
+            'email': 'Електронна пошта',
+            'bio': 'Біографія',
+            'avatar': 'Аватар',
+            'steam_profile': 'Профіль Steam'
+        }
 
-    #палоль
-    password = forms.CharField(label="Пароль",widget=forms.PasswordInput)
+class CustomUserChangeForm(UserChangeForm):
+    class Meta():
+        model = User
+        fields = ('username', 'email', 'bio', 'avatar', 'steam_profile','role')
+        labels = {
+            'username': 'Ім\'я користувача',
+            'email': 'Електронна пошта',
+            'bio': 'Біографія',
+            'avatar': 'Аватар',
+            'steam_profile': 'Профіль Steam',
+            'role': 'Роль'
+        }
 
+class UserProfileForm(forms.ModelForm):
+    class Meta():
+        model = User
+        fields = ('username', 'email', 'bio', 'avatar', 'steam_profile')
+        widgets = {
+            'bio': forms.Textarea(attrs={'rows': 3, 'class': 'form-control'}),
+            'username': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'steam_profile': forms.URLInput(attrs={'class': 'form-control'}),
+        }
