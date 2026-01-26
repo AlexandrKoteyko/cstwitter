@@ -4,8 +4,11 @@ from . import views
 app_name = 'posts'
 
 urlpatterns = [
-    path('', views.post_list, name='post_list'),
-    path('create/', views.create_post, name='create_post'),
-    path('<int:pk>/', views.post_detail, name='post_detail'),
-    path('<int:pk>/comment/', views.add_comment, name='add_comment'),
+    path('', views.PostListView.as_view(), name='post_list'),
+    path('create/', views.PostCreateView.as_view(), name='post_create'),
+    path('<int:pk>/', views.PostDetailView.as_view(), name='post_detail'),
+    path('<int:pk>/edit/', views.PostUpdateView.as_view(), name='post_update'),
+    path('<int:pk>/delete/', views.PostDeleteView.as_view(), name='post_delete'),
+    path('<int:pk>/comment/', views.CommentCreateView.as_view(), name='add_comment'),
+    path('<int:pk>/like/', views.LikePostView.as_view(), name='like_post'),
 ]
