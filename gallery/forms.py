@@ -1,15 +1,22 @@
 from django import forms
-from .models import Material, MediaItem
+from .models import MediaItem
 
 class MediaItemForm(forms.ModelForm):
     class Meta:
         model = MediaItem
-        fields = ['title','file','media_type','description']
+        fields = ('title', 'file', 'media_type', 'description')
         widgets = {
-            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter title'}),
-            'file': forms.FileInput(attrs={'class': 'form-control-file'}),
+            'title': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Назва медіа (необов\'язково)'
+            }),
+            'file': forms.FileInput(attrs={'class': 'form-control'}),
             'media_type': forms.Select(attrs={'class': 'form-control'}),
-            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Enter description'}),
+            'description': forms.Textarea(attrs={
+                'rows': 3,
+                'class': 'form-control',
+                'placeholder': 'Опис медіа'
+            }),
         }
         labels = {
             'title': 'Назва',

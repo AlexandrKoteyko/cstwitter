@@ -1,22 +1,14 @@
 from django import forms
-from .models import Event, Comment
+from .models import Event
 
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ['title','event_type','description', 'date', 'end_date', 'location','image']
+        fields = ('title', 'event_type', 'description', 'date', 'end_date', 'location', 'image')
         widgets = {
-            'title': forms.TextInput(attrs={
-                'class': 'form-control',
-            }),
-            'event_type': forms.Select(attrs={
-                'class': 'form-control'
-            }),
-            'description': forms.Textarea(attrs={
-                'class': 'form-control',
-                'rows': 4,
-                'placeholder': 'Describe the event...'
-            }),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'event_type': forms.Select(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={'rows': 4, 'class': 'form-control'}),
             'date': forms.DateTimeInput(attrs={
                 'class': 'form-control',
                 'type': 'datetime-local'
@@ -25,17 +17,14 @@ class EventForm(forms.ModelForm):
                 'class': 'form-control',
                 'type': 'datetime-local'
             }),
-            'location': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Enter event location'
-            }),
+            'location': forms.TextInput(attrs={'class': 'form-control'}),
         }
         labels = {
             'title': 'Назва події',
             'event_type': 'Тип події',
-            'description': 'Опис події',
+            'description': 'Опис',
             'date': 'Дата початку',
-            'end_date': 'Дата завершення',
-            'location': 'Місце проведення',
-            'image': 'Зображення події',
+            'end_date': 'Дата закінчення',
+            'location': 'Місце',
+            'image': 'Зображення',
         }

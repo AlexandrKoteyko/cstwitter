@@ -1,5 +1,33 @@
-from django.shortcuts import render
+from django.views.generic import ListView, CreateView, DetailView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib import messages
+from django.urls import reverse_lazy
+from .models import Event
+from .forms import EventForm
 
-def events_view(request):
-    #хтмл опять
-    return render(request, "events/events.html")
+class EventListView(ListView):
+    model = Event
+    template_name = 'events/event_list.html'
+    context_object_name = 'events'
+    paginate_by = 10
+    
+    def get_queryset(self):
+        return Event.objects.filter(is_active=True).order_by('date')
+
+class EventCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
+    model = Event
+    form_class = EventForm
+    template_name = 'events/event_form.html'
+    success_url = reverse_lazy('event_list')
+    
+    def test_func(self):
+        return self.request.user.is_moderator()
+    
+    def form_valid(self, form):
+        messages.success(self.request, 'Подію успішно створено!')
+        return super().form_valid(form)
+
+class EventDetailView(DetailView):
+    model = Event
+    template_name = 'events/event_detail.html'
+    context_object_name = 'event'

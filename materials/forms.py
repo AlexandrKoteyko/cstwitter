@@ -1,41 +1,27 @@
 from django import forms
-from .models import Material, MaterialCategory
+from .models import Material
 
 class MaterialForm(forms.ModelForm):
     class Meta:
         model = Material
-        fields = ['title','description','category', 'file','link','youtube_embed']
+        fields = ('title', 'description', 'category', 'file', 'link', 'youtube_embed')
         widgets = {
-            'title': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Введіть назву матеріалу'
-            }),
-            'description': forms.Textarea(attrs={
-                'class': 'form-control',
-                'rows': 4,
-                'placeholder': 'Опишіть матеріал...'
-            }),
-            'category': forms.Select(attrs={
-                'class': 'form-control'
-            }),
-            'file': forms.ClearableFileInput(attrs={
-                'class': 'form-control'
-            }),
-            'link': forms.URLInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Введіть посилання на матеріал'
-            }),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={'rows': 4, 'class': 'form-control'}),
+            'category': forms.Select(attrs={'class': 'form-control'}),
+            'file': forms.FileInput(attrs={'class': 'form-control'}),
+            'link': forms.URLInput(attrs={'class': 'form-control'}),
             'youtube_embed': forms.Textarea(attrs={
-                'class': 'form-control',
                 'rows': 3,
-                'placeholder': 'Введіть YouTube embed код'
+                'class': 'form-control',
+                'placeholder': 'Вставте HTML код для вбудовування'
             }),
         }
         labels = {
-            'title': 'Назва матеріалу',
-            'description': 'Опис матеріалу',  
+            'title': 'Назва',
+            'description': 'Опис',
             'category': 'Категорія',
-            'file': 'Файл матеріалу',   
-            'link': 'Посилання на матеріал',
-            'youtube_embed': 'YouTube embed код',                      
+            'file': 'Файл',
+            'link': 'Посилання',
+            'youtube_embed': 'YouTube вбудовування',
         }
