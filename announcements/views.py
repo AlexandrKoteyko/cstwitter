@@ -1,19 +1,19 @@
-from django.views.generic import ListView, CreateView, DetailView
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.views.generic import ListView, DetailView, CreateView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin 
 from django.urls import reverse_lazy
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.contrib import messages
 from .models import Announcement
 from .forms import AnnouncementForm
-from django.contrib import messages
 
-class AnnouncementListView(ListView):
+
+class  AnnouncementListView(ListView):
     model = Announcement
-    template_name = 'announcements/announcement_list.html'
-    context_object_name = 'announcements'
+    template_name = 'announcement/announcement_list'
+    context_object_name = ' announcements'
     paginate_by = 10
     
-    def get_queryset(self):
-        return Announcement.objects.all().order_by('-created_at')
-
 class AnnouncementCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Announcement
     form_class = AnnouncementForm
