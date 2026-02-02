@@ -21,18 +21,19 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('posts.urls')), 
     path('accounts/', include('accounts.urls')),
+    path('', include('posts.urls')),
     path('forum/', include('forum.urls')),
     path('events/', include('events.urls')),
-    path('gallery/', include('gallery.urls')),
+    path('announcements/', include('announcements.urls')),
     path('materials/', include('materials.urls')),
     path('portfolio/', include('portfolio.urls')),
-    path('announcements/', include('announcements.urls')),
     path('surveys/', include('surveys.urls')),
     path('votes/', include('votes.urls')),
+    path('gallery/', include('gallery.urls')),
     path('core/', include('core.urls')),
 ]
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
