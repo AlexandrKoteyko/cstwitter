@@ -6,18 +6,25 @@ class PortfolioItemForm(forms.ModelForm):
         model = PortfolioItem
         fields = ('title', 'description', 'item_type', 'file', 'role', 'game_map', 'weapon')
         widgets = {
-            'title': forms.TextInput(attrs={'class': 'form-control'}),
-            'description': forms.Textarea(attrs={'rows': 4, 'class': 'form-control'}),
+            'title': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Назва хайлайту'
+            }),
+            'description': forms.Textarea(attrs={
+                'rows': 5,
+                'class': 'form-control',
+                'placeholder': 'Опишіть свій хайлайт...'
+            }),
             'item_type': forms.Select(attrs={'class': 'form-control'}),
             'file': forms.FileInput(attrs={'class': 'form-control'}),
             'role': forms.Select(attrs={'class': 'form-control'}),
             'game_map': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Наприклад: Mirage, Dust2'
+                'placeholder': 'Наприклад: Mirage, Dust2, Inferno'
             }),
             'weapon': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Наприклад: AWP, AK-47'
+                'placeholder': 'Наприклад: AWP, AK-47, M4A1-S'
             }),
         }
         labels = {
